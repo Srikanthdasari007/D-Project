@@ -88,22 +88,13 @@ WSGI_APPLICATION = "Dharshan.wsgi.application"
 # AIVEN MYSQL DATABASE CONFIGURATION
 
 DATABASES = {
-    "default": {
-        "ENGINE": "django.db.backends.mysql",
-        "NAME": os.environ.get("DB_NAME"),
-        "USER": os.environ.get("DB_USER"),
-        "PASSWORD": os.environ.get("DB_PASSWORD"),
-        "HOST": os.environ.get("DB_HOST"),
-        "PORT": os.environ.get("DB_PORT"),
-
-        "OPTIONS": {
-            "charset": "utf8mb4",
-            "ssl": {
-                "ca": str(BASE_DIR / os.environ.get("DB_SSL_CA", "ca.pem"))
-            },
-        },
-
-        "CONN_MAX_AGE": 60,
+    'default': {
+        'ENGINE': 'django.db.backends.mysql',
+        'NAME': 'darshan_db',
+        'USER': 'root',
+        'PASSWORD': 'root',
+        'HOST': '127.0.0.1',
+        'PORT': '3306',
     }
 }
 
