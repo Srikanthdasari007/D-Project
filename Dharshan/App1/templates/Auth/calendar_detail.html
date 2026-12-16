@@ -1,0 +1,141 @@
+{% extends "base.html" %}
+
+{% block title %}{{ calendar.name }} | Darshan{% endblock %}
+
+{% block content %}
+
+<section class="calendar-page">
+
+    <div class="calendar-container">
+
+        <!-- Back button -->
+        <a href="{% url 'calendar_languages' %}" class="back-link">
+            {{ labels.back }}
+        </a>
+
+        <!-- Calendar heading -->
+        <div class="calendar-header">
+
+            <h1>{{ calendar.icon }} {{ calendar.native_name }}</h1>
+
+            <p>{{ calendar.description }}</p>
+
+        </div>
+
+        <div class="calendar-box">
+
+            <!-- Month navigation -->
+            <div class="month-navigation">
+
+                <a class="month-btn"
+                   href="?year={{ previous_year }}&month={{ previous_month }}">
+                    ❮ {{ labels.previous }}
+                </a>
+
+                <h2>{{ month_name }} {{ year }}</h2>
+
+                <a class="month-btn"
+                   href="?year={{ next_year }}&month={{ next_month }}">
+                    {{ labels.next }} ❯
+                </a>
+
+            </div>
+
+            <!-- Year selector -->
+            <div class="year-selector">
+
+                <form method="GET">
+
+                    <label for="year">
+                        {{ labels.select_year }}
+                    </label>
+
+                    <select name="year" id="year">
+
+                        {% for selected_year in year_options %}
+
+                            <option value="{{ selected_year }}"
+                                {% if selected_year == year %}selected{% endif %}>
+                                {{ selected_year }}
+                            </option>
+
+                        {% endfor %}
+
+                    </select>
+
+                    <input type="hidden"
+                           name="month"
+                           value="{{ month }}">
+
+                    <button type="submit" class="month-btn">
+                        {{ labels.show_calendar }}
+                    </button>
+
+                </form>
+
+            </div>
+
+            <!-- Calendar Grid -->
+            <div class="calendar-grid">
+
+                <!-- Weekday headings -->
+                {% for weekday in weekdays %}
+
+                    <div class="weekday">
+                        {{ weekday }}
+                    </div>
+
+                {% endfor %}
+
+                <!-- Calendar dates -->
+                {% for week in weeks %}
+
+                    {% for item in week %}
+
+                        {% if item.day %}
+
+                            <div class="calendar-day {% if item.is_today %}today{% endif %}">
+
+                                <!-- Date number -->
+                                <div class="calendar-date-number">
+                                    {{ item.day }}
+                                </div>
+
+                                <!-- Festival names -->
+                                {% if item.festivals %}
+
+                                    <div class="festival-list">
+
+                                        {% for festival in item.festivals %}
+
+                                            <div class="festival-name">
+                                                {{ festival }}
+                                            </div>
+
+                                        {% endfor %}
+
+                                    </div>
+
+                                {% endif %}
+
+                            </div>
+
+                        {% else %}
+
+                            <div class="calendar-day empty"></div>
+
+                        {% endif %}
+
+                    {% endfor %}
+
+                {% endfor %}
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}

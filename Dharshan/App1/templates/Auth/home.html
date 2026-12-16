@@ -1,0 +1,445 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block extra_css %}
+
+<link rel="stylesheet" href="{% static 'App_css/style.css' %}">
+{% endblock %}
+
+{% block content %}
+
+
+<!-- HERO / WELCOME SECTION -->
+<section class="home-hero">
+    <div class="home-hero-content">
+        <span class="hero-badge">WELCOME TO DARSHAN</span>
+
+        <h1>
+            Discover India's
+            <span>Sacred Temples</span>
+        </h1>
+
+        <p>
+            Explore ancient temples, discover their history, learn about
+            their spiritual significance, and plan your next pilgrimage
+            with Dharshan Portal.
+        </p>
+
+        <div class="hero-buttons">
+            <a href="{% url 'Temples' %}" class="hero-btn primary-btn">
+                Explore Temples
+            </a>
+
+            <a href="{% url 'about' %}" class="hero-btn secondary-btn">
+                About Us
+            </a>
+        </div>
+    </div>
+</section>
+
+
+<div id="templeCarousel" class="carousel slide" data-bs-ride="carousel">
+
+    <div class="carousel-inner">
+
+        <div class="carousel-item active">
+            <img src="{% static 'App_Images/Tirumala.jpg' %}" alt="Tirumala Temple">
+
+            <div class="carousel-caption">
+                <h2>Tirumala Temple</h2>
+                <p>Explore the famous Sri Venkateswara Temple.</p>
+            </div>
+        </div>
+
+        <div class="carousel-item">
+            <img src="{% static 'App_Images/Padmanabhaswamy.jpg' %}" alt="Padmanabhaswamy Temple">
+
+            <div class="carousel-caption">
+                <h2>Padmanabhaswamy Temple</h2>
+                <p>Discover one of India's famous temples.</p>
+            </div>
+        </div>
+
+        <div class="carousel-item">
+            <img src="{% static 'App_Images/Yadagirigutta.jpg' %}" alt="Yadagirigutta Temple">
+
+            <div class="carousel-caption">
+                <h2>Yadagirigutta Temple</h2>
+                <p>Explore the spiritual heritage of Telangana.</p>
+            </div>
+        </div>
+
+        <div class="carousel-item">
+            <img src="{% static 'App_Images/hampi.webp' %}" alt="Hampi">
+
+            <div class="carousel-caption">
+                <h2>Hampi</h2>
+                <p>Explore the historic temples of Hampi.</p>
+            </div>
+        </div>
+
+        <div class="carousel-item">
+            <img src="{% static 'App_Images/Basara.jpg' %}" alt="Basara Temple">
+
+            <div class="carousel-caption">
+                <h2>Sri Gnana Saraswathi Temple</h2>
+                <p>Explore the spiritual heritage of Telangana.</p>
+            </div>
+        </div>
+
+        <div class="carousel-item">
+            <img src="{% static 'App_Images/Mantralayam.jpg' %}" alt="Mantralayam Temple">
+
+            <div class="carousel-caption">
+                <h2>Sri Ragavendra Swamy Temple</h2>
+                <p>Explore the spiritual heritage of Telangana.</p>
+            </div>
+        </div>
+
+        <div class="carousel-item">
+            <img src="{% static 'App_Images/Jogulamba.jpg' %}" alt="Jogulamba Temple">
+
+            <div class="carousel-caption">
+                <h2>Shri Jogulamba Amavari Temple</h2>
+                <p>Explore the spiritual heritage of Telangana.</p>
+            </div>
+        </div>
+
+        <div class="carousel-item">
+            <img src="{% static 'App_Images/Brihadeeswara.jpg' %}" alt="Brihadeeswara Temple">
+
+            <div class="carousel-caption">
+                <h2>Brihadeeswara Temple</h2>
+                <p>Explore the spiritual heritage of Telangana.</p>
+            </div>
+        </div>
+
+        <div class="carousel-item">
+            <img src="{% static 'App_Images/Kanchi.jpg' %}" alt="Kanchi kamakshiamma Temple">
+
+            <div class="carousel-caption">
+                <h2>Kanchi kamakshiamma Temple</h2>
+                <p>Explore the spiritual heritage of Telangana.</p>
+            </div>
+        </div>
+
+        <div class="carousel-item">
+            <img src="{% static 'App_Images/Sri Arunachaleswara.jpg' %}" alt="Sri Arunachaleswara Temple">
+
+            <div class="carousel-caption">
+                <h2>Sri Arunachaleswara Temple</h2>
+                <p>Explore the spiritual heritage of Telangana.</p>
+            </div>
+        </div>
+
+        <div class="carousel-item">
+            <img src="{% static 'App_Images/Sri Ranganathaswamy.jpg' %}" alt="Sri Ranganathaswamy Temple">
+
+            <div class="carousel-caption">
+                <h2>Sri Ranganathaswamy Temple</h2>
+                <p>Explore the spiritual heritage of Telangana.</p>
+            </div>
+        </div>
+
+        <div class="carousel-item">
+            <img src="{% static 'App_Images/Srisailam.jpg' %}" alt="Srisailam Temple">
+
+            <div class="carousel-caption">
+                <h2>Srisailam Temple</h2>
+                <p>Explore the spiritual heritage of Telangana.</p>
+            </div>
+        </div>
+
+        <div class="carousel-item">
+            <img src="{% static 'App_Images/Thousand Pillar Temple.jpg' %}" alt="Thousand Pillar Temple Temple">
+
+            <div class="carousel-caption">
+                <h2>Thousand Pillar Temple Temple</h2>
+                <p>Explore the spiritual heritage of Telangana.</p>
+            </div>
+        </div>
+
+        <div class="carousel-item">
+            <img src="{% static 'App_Images/Tuljapur.jpg' %}" alt="Tuljapur Tuljabavani Temple">
+
+            <div class="carousel-caption">
+                <h2>Tuljabavani Temple</h2>
+                <p>Explore the spiritual heritage of Telangana.</p>
+            </div>
+        </div>
+    </div>
+
+    <button class="carousel-control-prev" type="button" data-bs-target="#templeCarousel" data-bs-slide="prev">
+        <span class="carousel-control-prev-icon"></span>
+        <span class="visually-hidden">Previous</span>
+    </button>
+
+    <button class="carousel-control-next" type="button" data-bs-target="#templeCarousel" data-bs-slide="next">
+        <span class="carousel-control-next-icon"></span>
+        <span class="visually-hidden">Next</span>
+    </button>
+
+</div>
+
+<!-- INTRODUCTION SECTION (OUTSIDE CAROUSEL) -->
+<section class="home-intro">
+
+    <div class="home-intro-content">
+
+        <h2>Explore the Spiritual Heritage of India</h2>
+
+        <p>
+            From the sacred hills of Tirumala to the magnificent temples
+            of South India, discover the history, architecture, traditions,
+            and spiritual importance of India's famous temples.
+        </p>
+
+    </div>
+
+</section>
+
+
+<!-- POPULAR TEMPLES -->
+<section class="popular-temples">
+    <div class="section-heading">
+        <span class="section-badge">DISCOVER</span>
+        <h2>Popular Temples</h2>
+        <p>Explore some of India's most renowned spiritual destinations.</p>
+    </div>
+
+    <div class="popular-temple-grid">
+
+        <div class="popular-temple-card">
+            <img src="{% static 'App_Images/Tirumala.jpg' %}" alt="Tirumala Temple">
+
+            <div class="popular-temple-info">
+                <h3>Tirumala Temple</h3>
+                <p>
+                    Discover the sacred abode of Sri Venkateswara
+                    in Tirumala, Andhra Pradesh.
+                </p>
+            </div>
+        </div>
+
+        <div class="popular-temple-card">
+            <img src="{% static 'App_Images/Padmanabhaswamy.jpg' %}" alt="Padmanabhaswamy Temple">
+
+            <div class="popular-temple-info">
+                <h3>Padmanabhaswamy Temple</h3>
+                <p>
+                    Explore the famous Vishnu temple known for its
+                    remarkable architecture in Kerala.
+                </p>
+            </div>
+        </div>
+
+        <div class="popular-temple-card">
+            <img src="{% static 'App_Images/Srisailam.jpg' %}" alt="Srisailam Temple">
+
+            <div class="popular-temple-info">
+                <h3>Srisailam Temple</h3>
+                <p>
+                    Learn about the renowned Mallikarjuna Jyotirlinga
+                    temple in Andhra Pradesh.
+                </p>
+            </div>
+        </div>
+
+        <div class="popular-temple-card">
+            <img src="{% static 'App_Images/Brihadeeswara.jpg' %}" alt="Brihadeeswara Temple">
+
+            <div class="popular-temple-info">
+                <h3>Brihadeeswara Temple</h3>
+                <p>
+                    Admire the historic temple architecture of
+                    Thanjavur, Tamil Nadu.
+                </p>
+            </div>
+        </div>
+
+    </div>
+
+
+
+    <!-- DYNAMIC MONTHLY FESTIVALS SECTION -->
+
+    <section class="monthly-festivals">
+
+        <div class="festivals-heading">
+
+            <h2>
+                🛕 Festivals of {{ current_date|date:"F Y" }}
+            </h2>
+
+            <p>
+                Discover this month's festivals and special occasions.
+            </p>
+
+        </div>
+
+        {% if monthly_festivals %}
+
+        <div class="festival-grid">
+
+            {% for festival in monthly_festivals %}
+
+            <article class="festival-card">
+
+                <div class="festival-icon">
+                    🪔
+                </div>
+
+                <div class="festival-content">
+
+                    <h3>{{ festival.name }}</h3>
+
+                    <p class="festival-date">
+                        📅 {{ festival.formatted_date }}
+                    </p>
+
+                    <p class="festival-description">
+                        {{ festival.description }}
+                    </p>
+
+                </div>
+
+            </article>
+
+            {% endfor %}
+
+        </div>
+
+        {% else %}
+
+        <div class="no-festivals">
+
+            <p>
+                No festival information is currently available
+                for {{ current_date|date:"F Y" }}.
+            </p>
+
+            <p>
+                Please check again later.
+            </p>
+
+        </div>
+
+        {% endif %}
+
+    </section>
+
+    <!-- =====================================================
+     UPCOMING TEMPLE EVENTS
+===================================================== -->
+    {% load static %}
+
+    <section class="temple-upcoming-section">
+
+        <div class="temple-section-heading">
+            <h2>Upcoming Temple Events</h2>
+            <p>Discover upcoming events from major temple authorities.</p>
+        </div>
+
+        <div class="temple-feature-grid">
+
+            <!-- TIRUPATI CARD -->
+
+            <div class="temple-feature-card">
+
+                <div class="temple-feature-image">
+                    <img src="{% static 'App_Images/Tirumala.jpg' %}" alt="Tirumala Temple">
+                </div>
+
+                <div class="temple-feature-content">
+
+                    <h3>Tirumala Temple</h3>
+
+                    <p>Sri Venkateswara Swamy Temple</p>
+
+                    <a href="{% url 'temple_events' 'ttd' %}" class="btn btn-primary">
+                        View All Events
+                    </a>
+
+                </div>
+
+            </div>
+
+
+            <!-- PURI CARD -->
+
+            <div class="temple-feature-card">
+
+                <div class="temple-feature-image">
+                    <img src="{% static 'App_Images/puri jaganath.jpeg' %}" alt="Puri Jagannath Temple">
+                </div>
+
+                <div class="temple-feature-content">
+
+                    <h3>Puri Jagannath Temple</h3>
+
+                    <p>Shree Jagannath Temple, Puri</p>
+
+                    <a href="{% url 'temple_events' 'puri' %}" class="btn btn-primary">
+                        View All Events
+                    </a>
+
+                </div>
+
+            </div>
+
+            
+        </div>
+
+    </section>
+
+</section>
+
+
+<script>
+
+    const searchForm = document.getElementById("searchForm");
+    const searchInput = document.getElementById("searchInput");
+
+    const cards = document.querySelectorAll(
+        ".Temples_card_List .card"
+    );
+
+    searchForm.addEventListener("submit", function (event) {
+
+        event.preventDefault();
+
+        const searchValue = searchInput.value
+            .toLowerCase()
+            .trim();
+
+        // If search box is empty
+        if (searchValue === "") {
+
+            cards.forEach(function (card) {
+                card.style.display = "block";
+            });
+
+            return;
+        }
+
+        // Search temple
+        cards.forEach(function (card) {
+
+            const templeName = card
+                .querySelector(".card-title")
+                .innerText
+                .toLowerCase();
+
+            if (templeName.includes(searchValue)) {
+                card.style.display = "block";
+            }
+            else {
+                card.style.display = "none";
+            }
+
+        });
+
+    });
+</script>
+
+{% endblock %}
