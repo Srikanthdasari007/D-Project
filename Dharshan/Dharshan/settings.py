@@ -4,6 +4,7 @@ Django settings for Dharshan project.
 from dotenv import load_dotenv
 from pathlib import Path
 import os
+import dj_database_url
 
 # BASE DIRECTORY
 BASE_DIR = Path(__file__).resolve().parent.parent
@@ -85,18 +86,27 @@ WSGI_APPLICATION = "Dharshan.wsgi.application"
 
 
 # DATABASE
-# AIVEN MYSQL DATABASE CONFIGURATION
-
-DATABASES = {
-    'default': {
-        'ENGINE': 'django.db.backends.mysql',
-        'NAME': 'darshan_db',
-        'USER': 'root',
-        'PASSWORD': 'root',
-        'HOST': '127.0.0.1',
-        'PORT': '3306',
+# On Render: PostgreSQL via the DATABASE_URL environment variable.
+# On your computer: local MySQL.
+if os.environ.get("DATABASE_URL"):
+    DATABASES = {
+        "default": dj_database_url.config(
+            conn_max_age=600,
+            ssl_require=True,
+        )
     }
-}
+else:
+    DATABASES = {
+        "default": {
+            "ENGINE": "django.db.backends.mysql",
+            "NAME": os.environ.get("DB_NAME", "darshan_db"),
+            "USER": os.environ.get("DB_USER", "root"),
+            "PASSWORD": os.environ.get("DB_PASSWORD", "root"),
+            "HOST": os.environ.get("DB_HOST", "127.0.0.1"),
+            "PORT": os.environ.get("DB_PORT", "3306"),
+        }
+    }
+
 
 # PASSWORD VALIDATION
 AUTH_PASSWORD_VALIDATORS = [
