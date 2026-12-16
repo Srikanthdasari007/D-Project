@@ -107,6 +107,7 @@ else:
             "PORT": os.environ.get("DB_PORT", "3306"),
         }
     }
+
     
 # PASSWORD VALIDATION
 AUTH_PASSWORD_VALIDATORS = [
